@@ -1,40 +1,57 @@
-[🏠 Inici](../README.md) · [2.1 Introducció al hacking ètic →](01-hacking-etic.md)
+[🏠 Inici](../README.md) · [2.1 · Introducció al hacking ètic →](01-hacking-etic.md)
 
 ---
 
 # Context, infraestructura i glossari
 
-La RA2 de C038 es treballa sobre tota la infraestructura del PR1: el marc legal (Codi Penal, RGPD/LOPDGDD i LSSI) i l'acord d'abast; l'escaneig i l'enumeració des del portàtil de l'alumne; l'explotació controlada dels vectors propis del laboratori, i l'informe tècnic amb CVSS i propostes de millora. L'esquema del PR1 hi afegeix l'escaneig de US1, US2, US3 i US4 amb Nmap, Nessus i OpenVAS.
+## On treballarem
 
-| Màquina | Serveis (PR1) | IP Host-Only (exemple) | Paper a la RA2 |
-|---|---|---|---|
-| UD1 | Ubuntu 26.04 Desktop, Nmap | 192.168.62.50 | **Auditor**: escaneig i anàlisi |
-| US1 | DHCP, DNS primari, Apache (systeminfo, systemstatus), Webalizer, gateway | 192.168.62.131 | Objectiu |
-| US2 | DNS secundari + NGINX reverse proxy | 192.168.62.132 | Objectiu |
-| US3 | FOG, iPXE (TFTP + Apache), RADIUS | 192.168.62.133 | Objectiu |
-| US4 | Serveis pendents de definir al laboratori de referència | 192.168.62.134 | Objectiu |
-| WS1 | AD DS, DNS 3r nivell (grupo3.devasix.cloud), DHCP | 192.168.62.60 | Objectiu |
-| WC1 | Windows 11 unit al domini | 192.168.62.70 | Objectiu |
-| Kali | *Opcional.* Kali Linux amb les eines d'auditoria ja instal·lades | 192.168.62.80 | Auditor alternatiu a UD1 |
-| Metasploitable 2 | *Opcional.* VM vulnerable a propòsit; només a la Host-Only, mai amb NAT ni Bridge | 192.168.62.81 | Objectiu segur per a la PoC (2.7) |
+Tota la RA2 es fa sobre la infraestructura que ja has muntat al PR1. Tu fas d'**auditor** des d'**UD1** (o des d'una Kali, si ho prefereixes) i analitzes les màquines del teu grup com si fossin les d'una empresa que t'ha contractat. Tot passa per la **xarxa Host-Only**, que no surt del teu portàtil: per això pots escanejar sense molestar ningú.
 
-Servidors de Vagrant: Ubuntu Server 22.04. Instal·lacions manuals: Ubuntu 26.04 LTS. Les IP i el domini són els del laboratori de referència; cada grup fa servir els seus. Totes les màquines del PR1 són obligatòries; Kali i Metasploitable són opcionals i serveixen per practicar sense risc.
+```mermaid
+flowchart LR
+    subgraph HO["Xarxa Host-Only 192.168.62.0/24 (dins del portàtil)"]
+        UD1["UD1 · auditor<br/>.50"]
+        US1["US1 · DNS, DHCP, Apache<br/>.131"]
+        US2["US2 · DNS secundari, NGINX<br/>.132"]
+        US3["US3 · FOG, iPXE, RADIUS<br/>.133"]
+        US4["US4<br/>.134"]
+        WS1["WS1 · Active Directory<br/>.60"]
+        WC1["WC1 · Windows 11<br/>.70"]
+        MS2["Metasploitable 2 (opcional)<br/>.81"]
+    end
+    UD1 -- escaneja --> US1 & US2 & US3 & US4 & WS1 & WC1 & MS2
+    US1 -. Bridge: FORA DE L'ABAST .-> AULA[(Xarxa de l'aula)]
+```
 
-### Glossari imprescindible
+Les adreces són d'exemple: fes servir les del teu grup. Els servidors de Vagrant porten Ubuntu Server 22.04 i les instal·lacions manuals, Ubuntu 26.04 LTS.
 
-| Terme | Definició breu |
-|---|---|
-| Actiu | Qualsevol recurs amb valor per a l'organització (servidor, servei, dada, persona). |
-| Vulnerabilitat | Debilitat d'un actiu que una amenaça pot aprofitar (error de programari, mala configuració). |
-| Amenaça / risc | Amenaça: qui o què pot causar dany. Risc = probabilitat que passi × impacte si passa. |
-| Exploit / payload | Exploit: tècnica o codi que aprofita una vulnerabilitat. Payload: el que s'executa després. |
-| CVE / CWE | CVE: identificador públic d'una vulnerabilitat concreta. CWE: categoria del tipus de debilitat. |
-| CVSS | Sistema de puntuació de 0 a 10 de la gravetat d'una vulnerabilitat (versió vigent 4.0, FIRST). |
-| RoE | Rules of Engagement: acord d'abast que fixa què, quan, com i fins on es pot provar. |
-| PoC | Proof of Concept: demostració controlada que una vulnerabilitat és explotable. |
-| Fals positiu | L'eina avisa d'una vulnerabilitat que no existeix (per exemple, per versió amb pegat retroportat). |
-| OSINT | Intel·ligència de fonts obertes: informació pública obtinguda sense interactuar amb l'objectiu. |
+**Metasploitable 2** és una màquina virtual feta expressament vulnerable. És opcional i serveix per practicar l'explotació sense risc per al PR1, però mai l'has de connectar a NAT ni a Bridge: només a la Host-Only.
+
+## Conceptes bàsics
+
+**Actiu.** És qualsevol cosa que té valor per a l'organització i que, per tant, cal protegir: un servidor, un servei, unes dades o fins i tot una persona.
+
+**Vulnerabilitat.** És una debilitat d'un actiu: un error de programació, una configuració deixada per defecte o una contrasenya feble. Per si sola no fa mal, però obre una porta.
+
+**Amenaça.** És qui o què pot aprofitar aquesta porta: un atacant, un programari maliciós o un error humà.
+
+**Risc.** És la combinació de les dues coses anteriors: com de probable és que l'amenaça aprofiti la vulnerabilitat i quin mal faria si ho fes. Per això es diu que *risc = probabilitat × impacte*.
+
+**Exploit i payload.** L'exploit és la tècnica o el codi que aprofita la vulnerabilitat per entrar. El payload és el que s'executa un cop dins: una ordre, una consola remota o un programa.
+
+**CVE i CWE.** Un CVE és el nom públic i únic d'una vulnerabilitat concreta (per exemple, CVE-2024-6387). Un CWE és la *família* a què pertany (per exemple, CWE-89, injecció SQL).
+
+**CVSS.** És la nota de 0 a 10 que indica com de greu és una vulnerabilitat. La versió vigent és la 4.0.
+
+**RoE (Rules of Engagement).** És l'acord que fixa què pots provar, quan i fins on. Sense aquest acord, el que fas no és una auditoria.
+
+**PoC (Proof of Concept).** És la demostració controlada que una vulnerabilitat es pot aprofitar de debò, feta sense causar danys.
+
+**Fals positiu.** Passa quan una eina avisa d'una vulnerabilitat que en realitat no existeix. El contrari, quan l'eina no detecta una vulnerabilitat que sí que hi és, s'anomena **fals negatiu**.
+
+**OSINT.** És la informació que s'obté de fonts obertes i públiques (cercadors, registres DNS, xarxes socials) sense tocar els sistemes de l'objectiu.
 
 ---
 
-[🏠 Inici](../README.md) · [2.1 Introducció al hacking ètic →](01-hacking-etic.md)
+[🏠 Inici](../README.md) · [2.1 · Introducció al hacking ètic →](01-hacking-etic.md)

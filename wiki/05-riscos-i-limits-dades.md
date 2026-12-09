@@ -1,34 +1,52 @@
-[← 2.2.3 LSSI-CE](04-lssi-ce.md) · [🏠 Inici](../README.md) · [2.4 Comprovació de protocols de seguretat. Auditories →](06-protocols-i-auditories.md)
+[← 2.2.3 · LSSI-CE](04-lssi-ce.md) · [🏠 Inici](../README.md) · [2.4 · Comprovació de protocols de seguretat. Auditories →](06-protocols-i-auditories.md)
 
 ---
 
 # 2.3 · Riscos i límits de la utilització de dades
 
-**Objectiu.** Saber on acaba el que l'auditor pot fer i amb les dades que obté, i avaluar el risc de tractar-les.
+## Els documents que posen els límits
 
-### Teoria
+Abans de tocar res, una auditoria necessita tres documents:
 
-**Documents que fixen els límits.** 1) **Contracte** i acord de confidencialitat (NDA). 2) **Autorització escrita** signada per qui té potestat sobre els sistemes. 3) **Rules of Engagement (RoE)**, l'acord d'abast operatiu.
+1. **Contracte i acord de confidencialitat (NDA).** Fixen l'encàrrec i obliguen l'auditor a no revelar el que trobi.
+2. **Autorització escrita.** La signa algú que tingui poder real sobre els sistemes. Si l'administrador d'un servidor et dona permís però el servidor és d'un altre, aquell permís no serveix.
+3. **Regles d'actuació (Rules of Engagement, RoE).** És el document operatiu que concreta com es farà la prova.
 
-| Apartat del RoE | Contingut |
-|---|---|
-| Abast | Adreces, dominis i serveis inclosos i **exclosos** explícitament. |
-| Finestra temporal | Dies i hores en què es pot provar; congelació de canvis. |
-| Tècniques | Permeses (escaneig, explotació controlada) i prohibides (DoS, enginyeria social, esborrar dades). |
-| Contactes | Persona de contacte i procediment d'aturada d'emergència si alguna cosa falla. |
-| Dades | Què es pot copiar (mostres mínimes), com es xifra, on es desa i quan es destrueix. |
-| Lliurament | Format i destinataris de l'informe; classificació (TLP). |
+## Què ha de dir un RoE
 
-**Riscos de la informació obtinguda.** Contrasenyes, hashes, fitxers de configuració i dades personals són informació d'alt valor: si es filtren de l'equip auditor, l'auditoria ha creat la bretxa. Per mesurar-ho es fa servir la fórmula risc = probabilitat × impacte i, quan el tractament comporta risc alt per a les persones, una avaluació d'impacte (AIPD, art. 35 RGPD).
+Un bon RoE respon a aquestes preguntes:
 
-**Situacions límit.** Trobar dades d'un tercer fora de l'abast, credencials vàlides d'un servei extern o evidències d'un atac real en curs. La regla és aturar-se, no anar més enllà i informar el contacte del RoE.
+- **Abast.** Quines adreces, dominis i serveis s'inclouen i, igual d'important, quins s'**exclouen** explícitament.
+- **Quan.** Els dies i les hores en què es pot provar.
+- **Com.** Quines tècniques es permeten (escaneig, explotació controlada) i quines es prohibeixen (denegació de servei, enginyeria social, esborrar dades).
+- **Contactes.** Amb qui parlar i com aturar-ho tot si alguna cosa va malament.
+- **Dades.** Què es pot copiar, com es protegeix, on es desa i quan es destrueix.
+- **Informe.** A qui es lliura i amb quin nivell de confidencialitat.
 
-### Aplicació al PR1
+## El risc de les dades que obtens
 
-RoE d'exemple per al PR1: abast 192.168.62.131–134 (i opcionalment .60 i .70); exclosos: interfície Bridge de US1, xarxa interna d'altres grups, Proxmox i NAT; prohibit: DoS i esborrar dades; contacte: professorat; dades: només captures, xifrades a UD1, esborrades en acabar el curs.
+Durant una auditoria acumules informació molt valuosa: contrasenyes, hashes, fitxers de configuració i dades personals. Si aquesta informació es filtra des del teu ordinador, l'auditoria haurà provocat la bretxa que pretenia evitar. Per valorar-ho es fa servir la mateixa idea de sempre, *risc = probabilitat × impacte*. Quan el tractament pot tenir un risc alt per a les persones, la llei demana fer una **avaluació d'impacte** (AIPD, art. 35 del RGPD).
 
-> **Què has de lliurar:** RoE complet del grup per al PR1, signat per tots els membres, i anàlisi de riscos de les dades que es recolliran.
+## Situacions límit
+
+De vegades trobaràs coses que no esperaves: dades d'una altra empresa, credencials vàlides d'un servei extern o senyals que algú ja està atacant de debò. La regla és sempre la mateixa:
+
+```mermaid
+flowchart LR
+    A[Trobo una cosa<br/>fora de l'abast] --> B[M'aturo]
+    B --> C[No hi entro<br/>ni la copio]
+    C --> D[Ho comunico al<br/>contacte del RoE]
+    D --> E[Ho documento]
+```
+
+## Al PR1
+
+Un RoE d'exemple per al projecte seria aquest. **Abast:** de la 192.168.62.131 a la .134, més WS1 i WC1. **Exclòs:** la interfície Bridge d'US1, les xarxes d'altres grups, el Proxmox i la NAT. **Prohibit:** la denegació de servei i esborrar dades. **Contacte:** el professorat. **Dades:** només captures, xifrades a UD1 i esborrades en acabar el curs.
 
 ---
 
-[← 2.2.3 LSSI-CE](04-lssi-ce.md) · [🏠 Inici](../README.md) · [2.4 Comprovació de protocols de seguretat. Auditories →](06-protocols-i-auditories.md)
+> **Què has de lliurar:** el RoE del teu grup per al PR1, signat per tots els membres, i una anàlisi dels riscos de les dades que recollireu.
+
+---
+
+[← 2.2.3 · LSSI-CE](04-lssi-ce.md) · [🏠 Inici](../README.md) · [2.4 · Comprovació de protocols de seguretat. Auditories →](06-protocols-i-auditories.md)

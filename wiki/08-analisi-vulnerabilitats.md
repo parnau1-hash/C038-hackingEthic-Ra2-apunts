@@ -1,33 +1,83 @@
-[← 2.5 Recollida d'informació tècnica](07-recollida-informacio.md) · [🏠 Inici](../README.md) · [2.7 Explotació de vulnerabilitats →](09-explotacio.md)
+[← 2.5 · Recollida d'informació tècnica](07-recollida-informacio.md) · [🏠 Inici](../README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)
 
 ---
 
-# 2.6 · Anàlisi de vulnerabilitats (sistemes, serveis, infraestructures i altres)
+# 2.6 · Anàlisi de vulnerabilitats
 
-**Objectiu.** Interpretar els resultats dels escanejadors, associar-los a CVE i CVSS, prioritzar-los i descartar els falsos positius.
+Un cop saps quins serveis i versions hi ha a cada màquina (apartat 2.5), toca esbrinar quins d'aquests serveis són vulnerables i quina importància té cada problema.
 
-### Teoria
+## Què és una vulnerabilitat
 
-**Identificadors.** **CVE** (Common Vulnerabilities and Exposures, gestionat per MITRE) dona un nom únic a cada vulnerabilitat (CVE-any-número). **NVD** (NIST) hi afegeix la puntuació i les versions afectades. **CWE** en classifica el tipus (per exemple, CWE-89 injecció SQL).
+Una **vulnerabilitat** és una debilitat d'un programari, d'una configuració o d'un procés que un atacant pot aprofitar. No totes vénen d'un error de programació: una contrasenya per defecte, un servei obert a tothom o una transferència de zona DNS permesa també ho són.
 
-**CVSS 4.0** (FIRST, novembre de 2023) puntua de 0 a 10 amb quatre grups de mètriques: *Base* (propietats intrínseques: vector d'atac, complexitat, privilegis, interacció i impacte), *Threat* (maduresa de l'exploit), *Environmental* (importància a l'entorn concret) i *Supplemental* (informació addicional que no altera la nota). Escala qualitativa: Cap 0,0 · Baixa 0,1–3,9 · Mitjana 4,0–6,9 · Alta 7,0–8,9 · Crítica 9,0–10,0. Molts escanejadors encara mostren CVSS 3.1: cal indicar sempre la versió.
+Cal distingir tres paraules que sovint es barregen:
 
-**Prioritzar** no és ordenar per CVSS: també compten si hi ha un exploit públic o s'està explotant (catàleg KEV de la CISA, probabilitat EPSS), si el servei és exposat i quin valor té l'actiu.
+- **Vulnerabilitat:** la debilitat (per exemple, Apache mostra `server-status` a qualsevol).
+- **Amenaça:** qui o què la pot aprofitar (un alumne curiós, un programa maliciós).
+- **Risc:** la combinació de la probabilitat que passi i l'impacte que tindria.
 
-| Eina | Tipus | Observacions |
-|---|---|---|
-| Nessus Essentials (Tenable) | Escanejador de vulnerabilitats | Gratuït fins a 16 IP; requereix registre |
-| OpenVAS / Greenbone Community | Escanejador de codi obert | Feed comunitari; la primera sincronització és lenta |
-| Nmap NSE (vulners, vuln) | Scripts sobre la versió detectada | Ràpid, però només per versió |
+## CVE, CWE i NVD
 
-**Falsos positius.** Ubuntu aplica pegats de seguretat sense canviar la versió principal (*backporting*): un OpenSSH «8.9p1» de la 22.04 pot estar corregit tot i que l'eina el marqui vulnerable per versió. Es verifica amb el paquet i l'avís de seguretat (`apt changelog openssh-server`, Ubuntu Security Notices). També hi ha **falsos negatius**: el que l'eina no detecta (errors de configuració, lògica d'aplicació).
+- **CVE** (*Common Vulnerabilities and Exposures*) és l'identificador únic d'una vulnerabilitat concreta d'un producte, amb el format `CVE-any-número` (per exemple, CVE-2024-6387, la vulnerabilitat «regreSSHion» d'OpenSSH).
+- **CWE** (*Common Weakness Enumeration*) és el tipus d'error que hi ha darrere (per exemple, CWE-287, autenticació incorrecta). Un CWE agrupa molts CVE.
+- **NVD** (*National Vulnerability Database*, del NIST) és la base de dades on cada CVE té la descripció, les versions afectades i la puntuació CVSS.
 
-### Aplicació al PR1
+## CVSS: com es puntua la gravetat
 
-Objectius del PR1: escanejar US1–US4 amb Nessus i OpenVAS des de UD1 (escaneig autenticat si es pot, perquè dona menys falsos positius), comparar resultats entre eines i comprovar a mà les troballes altes i crítiques.
+El **CVSS** (*Common Vulnerability Scoring System*) dona una nota de 0 a 10 a cada vulnerabilitat. La versió actual és la **4.0** (2023), tot i que encara trobaràs moltes puntuacions en 3.1. **Indica sempre la versió** quan escriguis una nota.
 
-> **Què has de lliurar:** Taula de vulnerabilitats (màquina, servei, CVE, CVSS amb versió, prioritat, verificació, fals positiu sí/no).
+El CVSS 4.0 té quatre grups de mètriques:
+
+- **Base:** les característiques pròpies de la vulnerabilitat (si s'ataca per xarxa, si cal estar autenticat, si cal interacció de l'usuari, l'impacte en confidencialitat, integritat i disponibilitat). És l'única obligatòria.
+- **Threat (amenaça):** si ja hi ha exploits públics o s'està fent servir.
+- **Environmental (entorn):** com afecta al teu sistema concret.
+- **Supplemental:** informació extra que no canvia la nota.
+
+| Nota | Gravetat |
+|---|---|
+| 0.0 | Cap |
+| 0.1 – 3.9 | Baixa |
+| 4.0 – 6.9 | Mitjana |
+| 7.0 – 8.9 | Alta |
+| 9.0 – 10.0 | Crítica |
+
+La nota va acompanyada d'un **vector**, una cadena com `CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/...` que explica d'on surt el número. El pots calcular a la calculadora oficial de FIRST.
+
+## Prioritzar: no tot és igual d'urgent
+
+Una nota alta no vol dir necessàriament que s'hagi d'arreglar primer. Per prioritzar es fan servir també:
+
+- **CISA KEV** (*Known Exploited Vulnerabilities*): catàleg de vulnerabilitats que se sap que s'estan aprofitant en atacs reals. Si un CVE hi és, és urgent.
+- **EPSS** (*Exploit Prediction Scoring System*): probabilitat (de 0 a 1) que una vulnerabilitat s'aprofiti en els propers 30 dies.
+- **Context:** un servei exposat a tota la xarxa és més urgent que un d'accessible només des de la màquina mateixa.
+
+## Escàners de vulnerabilitats
+
+Un **escàner de vulnerabilitats** compara els serveis i versions que troba amb una base de dades de vulnerabilitats conegudes i genera un informe.
+
+- **Nessus Essentials:** versió gratuïta de Nessus (fins a 16 IP). Molt fàcil d'usar.
+- **OpenVAS / Greenbone Community Edition:** alternativa lliure i de codi obert.
+- **Scripts NSE de Nmap:** per exemple `nmap --script vuln 192.168.62.131`. Útils per a comprovacions ràpides.
+
+## Falsos positius
+
+Un **fals positiu** és una vulnerabilitat que l'escàner diu que hi és, però en realitat no hi és. El cas més habitual a Ubuntu és el **backporting**: Canonical corregeix l'error però manté el número de versió (per exemple, OpenSSH 8.9p1 amb el pegat aplicat). L'escàner veu «8.9p1» i creu que és vulnerable.
+
+Per això **cada troballa s'ha de verificar** abans de donar-la per bona: comprovar el paquet instal·lat (`apt changelog openssh-server`, el web d'Ubuntu Security), provar-ho a mà o mirar la configuració. Al revés, un **fals negatiu** és una vulnerabilitat real que l'escàner no detecta.
+
+```mermaid
+flowchart LR
+    A[Escaneig<br/>Nessus / OpenVAS / NSE] --> B[Llista de troballes]
+    B --> C{Es pot verificar?}
+    C -- No, és fals positiu --> D[Es descarta<br/>i s'explica per què]
+    C -- Sí --> E[CVSS amb versió<br/>+ KEV / EPSS + context]
+    E --> F[Taula prioritzada]
+```
 
 ---
 
-[← 2.5 Recollida d'informació tècnica](07-recollida-informacio.md) · [🏠 Inici](../README.md) · [2.7 Explotació de vulnerabilitats →](09-explotacio.md)
+> **Què has de lliurar:** una taula de vulnerabilitats amb, per a cada troballa, la màquina, el servei, el CVE (si en té), la nota CVSS indicant la versió, la prioritat, com l'has verificat i si és un fals positiu.
+
+---
+
+[← 2.5 · Recollida d'informació tècnica](07-recollida-informacio.md) · [🏠 Inici](../README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)

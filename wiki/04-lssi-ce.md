@@ -1,32 +1,41 @@
-[← 2.2.2 Protecció de dades (RGPD i LOPDGDD)](03-proteccio-dades.md) · [🏠 Inici](../README.md) · [2.3 Riscos i límits de la utilització de dades →](05-riscos-i-limits-dades.md)
+[← 2.2.2 · Protecció de dades (RGPD i LOPDGDD)](03-proteccio-dades.md) · [🏠 Inici](../README.md) · [2.3 · Riscos i límits de la utilització de dades →](05-riscos-i-limits-dades.md)
 
 ---
 
-# 2.2.3 · Llei de serveis de la societat de la informació i de comerç electrònic (LSSI-CE)
+# 2.2.3 · LSSI-CE
 
-**Objectiu.** Conèixer les obligacions que la Llei 34/2002 imposa als serveis d'Internet que s'auditen.
+## Què és
 
-### Teoria
+La **Llei 34/2002 de serveis de la societat de la informació i de comerç electrònic (LSSI-CE)** regula les activitats econòmiques que es fan per Internet. S'aplica als **prestadors de serveis de la societat de la informació**: qualsevol servei que es presta a distància, per mitjans electrònics i normalment a canvi de diners. Hi entren les botigues en línia, els serveis d'allotjament i les webs amb publicitat. Una web personal sense cap activitat econòmica en queda fora.
 
-**Àmbit.** La LSSI-CE s'aplica als *prestadors de serveis de la societat de la informació*: qualsevol servei prestat a distància, per via electrònica i normalment a títol onerós (webs amb activitat econòmica, botigues en línia, allotjament, publicitat). Una web personal sense activitat econòmica en queda fora.
+No és una llei de ciberseguretat, però quan audites una web convé saber quines obligacions té, perquè una fallada de seguretat les pot fer incomplir.
 
-| Bloc | Obligació principal | Què s'hi pot revisar en una auditoria |
-|---|---|---|
-| Informació general (art. 10) | Mostrar de manera permanent el nom, el domicili, el correu, el NIF i les dades registrals del titular. | Avís legal visible i complet a la web. |
-| Responsabilitat dels intermediaris (arts. 13–17) | Qui allotja o enllaça continguts no en respon si no en té coneixement efectiu, però ha de retirar-los quan el té. | Procediment de retirada i contacte d'abús al servei d'allotjament. |
-| Comunicacions comercials (arts. 19–22) | Prohibit el correu comercial no sol·licitat sense consentiment previ (art. 21). | Formularis sense caselles premarcades i baixa senzilla. |
-| Galetes (art. 22.2) | Cal consentiment informat abans d'instal·lar galetes no tècniques. | Revisar quines galetes es carreguen abans d'acceptar-les (eines del navegador). |
-| Contractació electrònica (arts. 23–29) | Els contractes electrònics són vàlids; cal informar dels passos i confirmar la compra. | Integritat del procés de compra i de la confirmació. |
-| Règim sancionador (arts. 38–40) | Infraccions lleus, greus i molt greus, amb multes de fins a 600.000 euros en les molt greus. | — |
+## Les obligacions principals
 
-**Relació amb la seguretat.** La LSSI-CE no és una llei de ciberseguretat, però una web vulnerable pot fer incomplir-la: un atacant que injecta publicitat o envia correu brossa des del servidor converteix el titular en responsable d'unes comunicacions il·lícites, i un formulari interceptat exposa dades protegides pel RGPD.
+**Informació del titular (art. 10).** La web ha de mostrar en tot moment qui hi ha al darrere: nom o raó social, domicili, correu electrònic, NIF i, si escau, les dades del registre mercantil. Normalment ho trobaràs a l'**avís legal**.
 
-### Aplicació al PR1
+**Responsabilitat dels intermediaris (arts. 13–17).** Els serveis que allotgen o enllacen continguts d'altres persones no en són responsables mentre no sàpiguen que són il·lícits. Quan ho saben, els han de retirar ràpidament.
 
-Les webs del PR1 (Apache a US1, la web individual de tercer nivell i l'EC2) s'han d'analitzar com si fossin d'una empresa: avís legal, política de galetes i formulari de contacte.
+**Comunicacions comercials (arts. 19–22).** No es pot enviar publicitat per correu electrònic a qui no ho ha demanat o autoritzat abans (art. 21). Per això els formularis no poden tenir la casella de «vull rebre ofertes» marcada per defecte, i donar-se de baixa ha de ser fàcil.
 
-> **Què has de lliurar:** Revisió d'una web del PR1 amb una taula d'obligacions de la LSSI-CE (compleix / no compleix / no aplica) justificada.
+**Galetes (art. 22.2).** Abans d'instal·lar galetes que no són imprescindibles per al funcionament de la web (les de publicitat o d'analítica), cal informar l'usuari i obtenir-ne el consentiment. D'aquí venen els avisos de galetes.
+
+**Contractació electrònica (arts. 23–29).** Els contractes fets per Internet són vàlids. La web ha d'explicar els passos del procés de compra i confirmar-la després.
+
+**Sancions (arts. 38–40).** Les infraccions es classifiquen en lleus, greus i molt greus. Les molt greus es poden castigar amb fins a 600.000 euros.
+
+## La relació amb la seguretat
+
+Imagina que un atacant entra a la web d'una botiga i hi injecta publicitat, o fa servir el servidor per enviar correu brossa. Qui en respon davant la llei és el titular de la web. Si un formulari envia les dades sense xifrar i algú les intercepta, a més, també s'incompleix el RGPD. Per això, revisar la seguretat d'una web també protegeix el compliment legal.
+
+## Al PR1
+
+Pots revisar les webs del projecte (l'Apache d'US1, la web del domini de tercer nivell o la de l'EC2) com si fossin d'una empresa. Comprova si tenen avís legal, política de galetes i un formulari de contacte correcte.
 
 ---
 
-[← 2.2.2 Protecció de dades (RGPD i LOPDGDD)](03-proteccio-dades.md) · [🏠 Inici](../README.md) · [2.3 Riscos i límits de la utilització de dades →](05-riscos-i-limits-dades.md)
+> **Què has de lliurar:** la revisió d'una web del PR1 amb les obligacions de la LSSI-CE, indicant si les compleix, no les compleix o no s'hi apliquen, i per què.
+
+---
+
+[← 2.2.2 · Protecció de dades (RGPD i LOPDGDD)](03-proteccio-dades.md) · [🏠 Inici](../README.md) · [2.3 · Riscos i límits de la utilització de dades →](05-riscos-i-limits-dades.md)

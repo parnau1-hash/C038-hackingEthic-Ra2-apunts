@@ -1,36 +1,72 @@
-[← 2.6 Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [🏠 Inici](../README.md) · [2.8 Informe i proposta de millora →](10-informe.md)
+[← 2.6 · Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [🏠 Inici](../README.md) · [2.8 · Informe i proposta de millora →](10-informe.md)
 
 ---
 
-# 2.7 · Explotació de vulnerabilitats (sistemes, serveis, infraestructures i altres)
+# 2.7 · Explotació de vulnerabilitats
 
-**Objectiu.** Entendre com funciona una explotació, fer-la de manera controlada (PoC) i relacionar cada atac amb la seva mitigació.
+Explotar una vulnerabilitat és demostrar que és real i que té conseqüències. En una auditoria ètica l'objectiu no és «entrar com sigui», sinó fer una **prova de concepte (PoC)** controlada i proposar com evitar-ho.
 
-### Teoria
+## Conceptes bàsics
 
-**Conceptes.** *Exploit*: codi o tècnica que aprofita la vulnerabilitat. *Payload*: el que s'executa després (una ordre, una consola inversa, un agent). *Remot* o *local* segons des d'on s'ataca; l'*escalada de privilegis* passa d'un usuari limitat a administrador. Un framework com **Metasploit** organitza mòduls *exploit*, *auxiliary*, *payload* i *post*, i permet repetir la prova de manera documentada.
+- **Exploit:** el codi o la tècnica que aprofita una vulnerabilitat.
+- **Payload:** el que s'executa després d'aprofitar-la (per exemple, obrir una consola a la màquina atacada).
+- **Explotació remota:** es fa des d'una altra màquina, per la xarxa.
+- **Explotació local:** cal tenir ja accés a la màquina (per exemple, un usuari sense privilegis).
+- **Escalada de privilegis:** passar d'un usuari normal a `root` o administrador, per exemple aprofitant un binari amb el bit **SUID** o una tasca `cron` mal configurada.
+- **Prova de concepte (PoC):** demostració mínima que la vulnerabilitat és explotable, sense fer més mal del necessari.
 
-**Professional davant de «script kiddie».** L'auditor sap què fa el codi abans d'executar-lo, n'avalua l'impacte (pot fer caure el servei?), treballa amb una instantània prèvia, demostra el mínim necessari (llegir un fitxer de prova, no esborrar res) i ho documenta tot. Executar exploits a cegues, sense entendre'ls, és just el que cal evitar.
+## Metasploit
 
-| Atac | Mitigació |
-|---|---|
-| Transferència de zona DNS oberta (AXFR) | `allow-transfer` només cap als secundaris; TSIG |
-| Força bruta contra SSH | Autenticació per clau, sense login de root, Fail2ban |
-| Enverinament LLMNR/NBT-NS (Responder) + SMB Relay | Desactivar LLMNR i NBT-NS per GPO; signatura SMB obligatòria |
-| Kerberoasting / AS-REP Roasting | Contrasenyes llargues o gMSA als comptes de servei; preautenticació Kerberos activada |
-| Binaris SUID i cron jobs amb permisos febles | Revisar SUID (GTFOBins); scripts de cron propietat de root i no escrivibles |
-| Exportació NFS amb no_root_squash | `root_squash`; NFSv4 amb Kerberos |
-| Escapament de contenidors Docker | Sense `--privileged` ni el sòcol de Docker muntat; mode rootless |
-| IPMI (hashes RAKP, cipher 0) | Desactivar cipher 0; IPMI en una VLAN de gestió aïllada |
-| Impressora per port 9100 (PRET) | Filtrar el port; desactivar protocols no usats; contrasenya d'administració |
-| TFTP i pàgines de servidor Apache exposades | Limitar a la Host-Only; `Require ip` a server-status |
+**Metasploit Framework** és l'eina d'explotació més coneguda. S'organitza en mòduls:
 
-### Aplicació al PR1
+- **auxiliary:** escàners i proves que no exploten res (per exemple, provar contrasenyes SSH).
+- **exploit:** aprofiten una vulnerabilitat.
+- **payload:** el que s'executa després (per exemple, *meterpreter*).
+- **post:** accions un cop dins (recollir informació, escalar privilegis).
 
-Al PR1 l'explotació es fa sobre les màquines pròpies amb instantània prèvia i dins del RoE: per exemple, demostrar una transferència de zona de US1 o accedir a les pàgines d'estat d'Apache sense autenticació. Si es vol practicar amb Metasploit sense risc per al PR1, Metasploitable 2 (opcional) ofereix vulnerabilitats conegudes amb exploits documentats.
+El flux habitual a `msfconsole` és `search` → `use` → `show options` → `set RHOSTS ...` → `run`.
 
-> **Què has de lliurar:** Fitxa de la PoC (vulnerabilitat, preparació, passos, resultat, impacte, com es desfà) i la mitigació aplicada o proposada.
+## Professional o *script kiddie*?
+
+Un **script kiddie** executa eines sense entendre què fan. Un professional sap què explota, per què funciona, quin impacte pot tenir abans de llançar-ho i com es mitiga. Per això, a cada PoC has d'explicar el perquè, no només les ordres.
+
+```mermaid
+sequenceDiagram
+    participant A as Auditor (UD1)
+    participant S as Servidor del PR1
+    A->>S: 1. Comprova que el servei és vulnerable
+    A->>S: 2. Llança l'exploit (PoC controlada)
+    S-->>A: 3. Evidència (accés, dades, captura)
+    A->>A: 4. Documenta i atura's
+    A->>S: 5. Aplica la mitigació
+    A->>S: 6. Torna a provar: ja no funciona
+```
+
+## Atacs habituals al PR1 i com es mitiguen
+
+Cada atac té una defensa. Saber-la és tan important com saber fer l'atac.
+
+| Atac | Què passa | Mitigació |
+|---|---|---|
+| Transferència de zona DNS (AXFR) | Qualsevol pot descarregar tots els noms del domini | `allow-transfer` només als secundaris, o TSIG |
+| Força bruta SSH | Es proven contrasenyes fins encertar-ne una | Autenticació amb claus, Fail2ban, desactivar l'accés de root |
+| LLMNR/NBT-NS i SMB relay | Windows respon a peticions de noms falses i envia credencials | Desactivar LLMNR i NBT-NS per GPO, signatura SMB obligatòria |
+| Kerberoasting i AS-REP roasting | Es demanen tiquets Kerberos i es trenquen les contrasenyes fora de línia | Contrasenyes llargues als comptes de servei, gMSA, preautenticació activada |
+| SUID i cron mal configurats | Un usuari normal acaba executant coses com a root | Revisar els binaris SUID i els permisos dels scripts de cron |
+| NFS amb `no_root_squash` | El root d'un client és root també a la carpeta compartida | Fer servir `root_squash` i limitar els clients |
+| Escapada de Docker | Des d'un contenidor es controla la màquina amfitriona | No usar `--privileged`, Docker *rootless* |
+| IPMI (RAKP, cipher 0) | Es pot obtenir el hash de la contrasenya o entrar sense contrasenya | Desactivar cipher 0, posar IPMI en una VLAN aïllada |
+| Impressora pel port 9100 | Qualsevol pot enviar treballs o ordres a la impressora | Filtrar el port amb el tallafoc |
+| TFTP i `server-status` d'Apache | Es descarreguen fitxers o es veu l'activitat del servidor | Limitar a la Host-Only, `Require ip` a Apache |
+
+## Màquines opcionals
+
+Si vols practicar sense risc, pots afegir **Kali Linux** com a màquina atacant i **Metasploitable 2** com a víctima, sempre connectades només a la Host-Only. Metasploitable és expressament vulnerable i no s'ha de connectar mai a una xarxa real.
 
 ---
 
-[← 2.6 Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [🏠 Inici](../README.md) · [2.8 Informe i proposta de millora →](10-informe.md)
+> **Què has de lliurar:** la fitxa de la PoC (vulnerabilitat, eina i passos, evidència amb captures, impacte) i la mitigació aplicada o proposada.
+
+---
+
+[← 2.6 · Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [🏠 Inici](../README.md) · [2.8 · Informe i proposta de millora →](10-informe.md)

@@ -4,7 +4,7 @@
 
 # Bibliografia
 
-### Bibliografia i webgrafia (consultada el 9/12/2026)
+Fonts per ampliar cada concepte (consultades el 9/12/2026).
 
 - Llei orgànica 10/1995, del Codi Penal (text consolidat), arts. 197, 197 bis, 197 ter, 197 quinquies, 249, 264, 264 bis i 264 ter. BOE. [https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444](https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444)
 
@@ -38,7 +38,13 @@
 
 - CISA. Known Exploited Vulnerabilities Catalog. [https://www.cisa.gov/known-exploited-vulnerabilities-catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
 
-- Teoria Base 0374 (MP06) i Annexos C037-C038, Annex II i III; PR1 2026-27 (rev. 29/10/2026).
+- NIST. National Vulnerability Database. [https://nvd.nist.gov](https://nvd.nist.gov)
+
+- FIRST. Exploit Prediction Scoring System (EPSS). [https://www.first.org/epss/](https://www.first.org/epss/)
+
+- FIRST. Calculadora CVSS 4.0. [https://www.first.org/cvss/calculator/4.0](https://www.first.org/cvss/calculator/4.0)
+
+- Rapid7. Metasploit Framework Documentation. [https://docs.metasploit.com](https://docs.metasploit.com)
 
 ---
 
