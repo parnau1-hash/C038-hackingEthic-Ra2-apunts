@@ -164,42 +164,81 @@ sudo nmap -sU 192.168.62.131
 
 ### Idle Scan o escaneig amb zombie (-sI)
 
-Escenari: l'atacant escaneja un objectiu utilitzant un tercer equip, el zombie, de manera que l'objectiu només veu la IP del zombie.
+L'idle scan (també «idle/zombie scan») és la tècnica d'escaneig **més sigil·losa** que té Nmap: permet escanejar un objectiu **sense que els paquets surtin mai amb la teva IP**. L'objectiu només veu el trànsit d'una tercera màquina, el **zombie**, i mai sabrà qui l'ha escanejat de debò. Per això és un exemple molt bo per entendre com funciona TCP/IP per dins.
 
-- Pas previ: comprovar que el zombie és utilitzable (cal que generi IPID incremental i que tingui poc trànsit).
+#### Per què funciona: l'IPID
 
-```bash
-sudo nmap -O -v 192.168.62.70
-sudo nmap --script ipidseq -p 445 192.168.62.70
-```
+Cada paquet IP porta un camp **IPID** (identificador de fragment). Alguns sistemes antics assignen aquest número **de forma incremental i global**: cada paquet que envien, sigui a qui sigui, puja l'IPID en 1. Això és el que es pot espiar.
 
-- Escaneig: s'utilitza el zombie (WC1, 192.168.62.70, port 445) per escanejar l'objectiu (US4, 192.168.62.134).
+La idea és:
 
-```bash
-sudo nmap -Pn -sI 192.168.62.70:445 -p 22,80 192.168.62.134
-```
+1. L'atacant pregunta l'IPID actual del zombie.
+2. L'atacant envia a l'objectiu un paquet SYN **falsificant la IP d'origen** perquè sembli que ve del zombie.
+3. Segons si el port de l'objectiu està obert o tancat, el zombie acaba enviant (o no) un paquet, cosa que fa pujar el seu IPID.
+4. L'atacant torna a preguntar l'IPID del zombie i mira quant ha pujat.
 
-Com funciona:
-
-- Es consulta l'IPID del zombie, s'envia un SYN a l'objectiu falsificant la IP del zombie i es torna a consultar l'IPID.
-- Si l'IPID ha pujat 2, el port és obert. Si només ha pujat 1, és tancat o filtrat.
-- L'objectiu mai veu la IP real de l'atacant, d'aquí el seu nivell d'anonimat.
+| Resultat | IPID del zombie | Port de l'objectiu |
+|---|---|---|
+| Ha pujat **2** | +2 | **Obert** |
+| Ha pujat **1** | +1 | Tancat o filtrat |
 
 ```mermaid
 sequenceDiagram
     participant A as Atacant (UD1)
-    participant Z as Zombie (WC1)
+    participant Z as Zombie (Windows 7)
     participant O as Objectiu (US4)
-    A->>Z: SYN/ACK
+    A->>Z: SYN/ACK (sondeig)
     Z-->>A: RST (IPID = X)
-    A->>O: SYN amb IP origen falsa del zombie
-    O-->>Z: SYN/ACK (si el port és obert)
-    Z-->>O: RST (IPID = X+1)
-    A->>Z: SYN/ACK
-    Z-->>A: RST (IPID = X+2 → obert, X+1 → tancat o filtrat)
+    A->>O: SYN amb IP d'origen falsa del zombie
+    Note over O,Z: Si el port és OBERT
+    O-->>Z: SYN/ACK
+    Z-->>O: RST (IPID puja a X+1)
+    A->>Z: SYN/ACK (sondeig)
+    Z-->>A: RST (IPID = X+2 → el port era obert)
 ```
 
-Si `ipidseq` no diu que l'IPID és incremental (els sistemes moderns sovint el generen aleatori), l'equip no serveix de zombie.
+#### Què ha de complir el zombie
+
+Perquè la tècnica funcioni, el zombie ha de tenir **dues** propietats:
+
+- **IPID incremental i global.** És la condició clau. Els sistemes operatius moderns (Windows 10/11, Linux i macOS actuals) generen l'IPID de manera **aleatòria o per connexió**, precisament per evitar aquest atac, i per tant **no serveixen de zombie**.
+- **Poc o gens de trànsit.** Si el zombie està enviant paquets pel seu compte, el seu IPID puja sol i «embruta» la mesura. Per això s'anomena *idle* (ociós): ha d'estar quiet.
+
+Comprova si un candidat serveix amb l'script `ipidseq`:
+
+```bash
+sudo nmap -O -v 192.168.62.90
+sudo nmap --script ipidseq -p 445 192.168.62.90
+```
+
+Si la sortida diu **`Incremental!`**, el zombie serveix. Si diu `All zeros`, `Randomized` o similar, busca'n un altre.
+
+#### Com muntar un zombie a classe (Windows 7)
+
+Com que les màquines modernes no serveixen, **per fer la demo en directe caldrà afegir a la xarxa una màquina adient**. Un **Windows 7** és un candidat excel·lent: la seva pila de xarxa fa servir IPID incremental global i, acabat d'instal·lar i quiet, gairebé no genera trànsit.
+
+Passos per preparar-lo:
+
+1. **Crea una màquina virtual** amb Windows 7 (per exemple a VirtualBox), amb l'adaptador de xarxa en mode **Host-Only**, la mateixa que la resta del PR1 (192.168.62.0/24). Assigna-li una IP lliure, per exemple **192.168.62.90**.
+2. **Desactiva el tallafocs de Windows** (Panell de control → Sistema i seguretat → Tallafocs de Windows → Activa o desactiva). Amb el tallafocs actiu, el zombie no respon i la tècnica falla.
+3. **Deixa'l ociós:** sense navegador obert ni actualitzacions en marxa, perquè l'IPID no pugi sol. Convé desconnectar-lo d'Internet (és el que ja fa el mode Host-Only).
+4. **Obre un port que respongui amb RST**, com el 445 (SMB). Windows 7 el sol tenir disponible; si no, en val qualsevol port tancat que respongui.
+
+> ⚠️ **Seguretat:** Windows 7 no té suport i és insegur. Posa'l **només a la Host-Only, aïllat i sense sortida a Internet**, i apaga'l quan acabis la demo. No és una màquina per deixar encesa.
+
+#### L'escaneig
+
+Un cop tens el zombie (192.168.62.90) comprovat, escaneja l'objectiu del PR1 (per exemple US4, 192.168.62.134):
+
+```bash
+sudo nmap -Pn -sI 192.168.62.90:445 -p 22,80,445 192.168.62.134
+```
+
+- `-sI 192.168.62.90:445` indica el zombie i el port que s'hi sondeja.
+- `-Pn` evita que Nmap faci ping a l'objectiu amb la teva IP real (trencaria l'anonimat).
+- A la sortida, els ports que surtin `open` s'han deduït **mirant l'IPID del zombie**, sense que l'objectiu hagi vist mai la IP de l'atacant.
+
+Per demostrar l'anonimat a classe, pots capturar amb Wireshark **a l'objectiu**: només hi apareix la IP del zombie, mai la de UD1.
 
 ## Detecció de serveis i sistema operatiu
 

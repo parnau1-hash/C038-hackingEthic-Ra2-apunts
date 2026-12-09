@@ -41,4 +41,4 @@ Guies pas a pas pensades perquè el professor les faci en directe i l'alumnat le
 
 - [Activitats opcionals](wiki/11-activitats-opcionals.md): retest, MITRE ATT&CK i auditoria de bastionat amb Lynis.
 - [Bibliografia](wiki/12-bibliografia.md)
-- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v3.pdf), per imprimir o llegir sense connexió.
+- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v4.pdf), per imprimir o llegir sense connexió.
