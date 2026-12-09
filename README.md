@@ -26,6 +26,7 @@ Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècnique
 |---|---|
 | [2.4](wiki/06-protocols-i-auditories.md) | Protocols segurs i insegurs, tipus d'auditoria i metodologies (NIST SP 800-115, PTES, ISO 27001, ENS) |
 | [2.5](wiki/07-recollida-informacio.md) | Recollida passiva (OSINT, DNS) i activa (Nmap): descobrir màquines, ports, serveis i versions |
+| [Eina: Nmap](wiki/07a-eina-nmap.md) | Instal·lació, descobriment d'hosts, tipus d'escaneig, detecció de serveis i SO, NSE i com desar els resultats |
 | [2.6](wiki/08-analisi-vulnerabilitats.md) | CVE, CWE i NVD, la nota CVSS 4.0, com prioritzar (KEV, EPSS), escàners i falsos positius |
 | [2.7](wiki/09-explotacio.md) | Exploit, payload i escalada de privilegis, Metasploit, la PoC i els atacs habituals amb la seva mitigació |
 | [2.8](wiki/10-informe.md) | Com s'escriu l'informe: resum executiu, fitxes de troballes i pla de remediació |
@@ -34,4 +35,4 @@ Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècnique
 
 - [Activitats opcionals](wiki/11-activitats-opcionals.md): retest, MITRE ATT&CK i auditoria de bastionat amb Lynis.
 - [Bibliografia](wiki/12-bibliografia.md)
-- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v2.pdf), per imprimir o llegir sense connexió.
+- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v3.pdf), per imprimir o llegir sense connexió.

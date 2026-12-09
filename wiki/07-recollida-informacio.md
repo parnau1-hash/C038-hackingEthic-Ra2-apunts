@@ -1,4 +1,4 @@
-[← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [🏠 Inici](../README.md) · [2.6 · Anàlisi de vulnerabilitats →](08-analisi-vulnerabilitats.md)
+[← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [🏠 Inici](../README.md) · [Eina: Nmap →](07a-eina-nmap.md)
 
 ---
 
@@ -34,7 +34,7 @@ Consisteix a buscar informació pública sense connectar-se als sistemes de l'ob
 
 ## Reconeixement actiu
 
-Aquí ja et connectes als sistemes. És més precís, però queda registrat als logs i pot disparar alertes. L'eina de referència és **Nmap**.
+Aquí ja et connectes als sistemes. És més precís, però queda registrat als logs i pot disparar alertes. L'eina de referència és **Nmap**. Tens una guia pràctica amb totes les opcions a la pàgina [Eina: Nmap](07a-eina-nmap.md).
 
 **Descobriment d'equips.** Primer cal saber quines màquines estan enceses. `nmap -sn` ho fa sense escanejar ports.
 
@@ -72,4 +72,4 @@ Hauries d'acabar amb el mapa de la xarxa (US1 com a porta d'enllaç i la resta d
 
 ---
 
-[← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [🏠 Inici](../README.md) · [2.6 · Anàlisi de vulnerabilitats →](08-analisi-vulnerabilitats.md)
+[← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [🏠 Inici](../README.md) · [Eina: Nmap →](07a-eina-nmap.md)

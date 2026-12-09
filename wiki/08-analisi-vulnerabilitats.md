@@ -1,4 +1,4 @@
-[← 2.5 · Recollida d'informació tècnica](07-recollida-informacio.md) · [🏠 Inici](../README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)
+[← Eina: Nmap](07a-eina-nmap.md) · [🏠 Inici](../README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)
 
 ---
 
@@ -80,4 +80,4 @@ flowchart LR
 
 ---
 
-[← 2.5 · Recollida d'informació tècnica](07-recollida-informacio.md) · [🏠 Inici](../README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)
+[← Eina: Nmap](07a-eina-nmap.md) · [🏠 Inici](../README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)
