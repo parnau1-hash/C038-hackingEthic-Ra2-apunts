@@ -98,6 +98,33 @@ Val més prevenir que corregir:
 - **Privacitat des del disseny i per defecte** (art. 25): incorporar la protecció de dades des de la planificació d'un producte (minimització, accés restringit, configuració privada per defecte).
 - **Avaluació d'impacte (AIPD/EIPD)** (art. 35): fer-la *abans* del tractament quan és probable que comporti un risc alt per als drets de les persones, per detectar i reduir els riscos a temps.
 
+### Exemple d'AIPD
+
+Imagina que l'empresa del cas vol afegir a l'aplicació un sistema que **analitza el comportament de compra** per recomanar productes (elaboració de perfils). Com que és un tractament a gran escala que avalua aspectes personals, probablement cal fer una AIPD. Un esquema mínim seria:
+
+| Pas | Què s'hi posa |
+|---|---|
+| 1. Descripció | Què es tracta (historial de compres), finalitat (recomanacions), qui hi accedeix i la base jurídica. |
+| 2. Necessitat i proporcionalitat | Es recullen només les dades justes? Hi ha una alternativa menys intrusiva? |
+| 3. Riscos | Per exemple: perfils que discriminen, accés indegut, conservació excessiva. |
+| 4. Mesures | Minimització, seudonimització, control d'accés, dret d'oposició fàcil, termini de conservació. |
+| 5. Risc residual i decisió | Si després de les mesures el risc segueix sent alt, cal consultar l'autoritat de control abans de començar. |
+
+## El contracte amb l'encarregat
+
+Quan el responsable confia dades a un encarregat (un proveïdor, o tu com a auditor), l'article 28 exigeix un **contracte per escrit**. Les clàusules mínimes que hi han de constar són:
+
+- L'**objecte, la durada, la naturalesa i la finalitat** del tractament, i el tipus de dades i de persones afectades.
+- Que l'encarregat tracta les dades **només seguint instruccions documentades** del responsable.
+- **Confidencialitat** de tothom qui hi accedeix.
+- Aplicar les **mesures de seguretat** de l'article 32.
+- No subcontractar sense **autorització** i, si ho fa, traslladar-hi les mateixes obligacions.
+- **Ajudar** el responsable amb els drets de les persones i amb les bretxes.
+- En acabar, **esborrar o retornar** les dades i les còpies.
+- Permetre **auditories** i inspeccions del responsable.
+
+En una auditoria de seguretat, aquestes clàusules van de la mà de les regles d'enfrontament (RoE) de l'apartat 2.3.
+
 ## Demostrar el compliment i el DPD
 
 La responsabilitat proactiva vol dir poder provar que es compleix: mantenir el registre d'activitats de tractament, documentar les bases jurídiques i els terminis, aplicar mesures tècniques i organitzatives i formar el personal. En els casos previstos pel RGPD cal designar un **delegat de protecció de dades (DPD/DPO)**, que assessora i supervisa el compliment. No és obligatori per a totes les organitzacions.
