@@ -55,9 +55,23 @@ Una nota alta no vol dir necessàriament que s'hagi d'arreglar primer. Per prior
 
 Un **escàner de vulnerabilitats** compara els serveis i versions que troba amb una base de dades de vulnerabilitats conegudes i genera un informe.
 
-- **Nessus Essentials:** versió gratuïta de Nessus (fins a 16 IP). Molt fàcil d'usar.
-- **OpenVAS / Greenbone Community Edition:** alternativa lliure i de codi obert.
+- **Nessus Essentials:** versió gratuïta de Nessus (fins a 16 IP). Molt fàcil d'usar, però propietària i amb registre.
+- **OpenVAS / Greenbone Community Edition:** alternativa **lliure i de codi obert**, sense límit d'IP. És l'escàner de referència quan no es vol una eina propietària.
 - **Scripts NSE de Nmap:** per exemple `nmap --script vuln 192.168.62.131`. Útils per a comprovacions ràpides.
+
+### Nessus i OpenVAS: en què s'assemblen i en què es diferencien
+
+Tots dos fan el mateix cicle (descobrir serveis → comparar amb una base de vulnerabilitats → informe amb CVE i CVSS), i pots fer servir qualsevol dels dos per a la RA2.
+
+| | Nessus Essentials | OpenVAS / Greenbone CE |
+|---|---|---|
+| Llicència | Propietària, gratuïta amb registre | Lliure i de codi obert |
+| Límit | Fins a 16 IP | Sense límit |
+| Base de vulnerabilitats | *Plugins* de Tenable | *Feed* de la comunitat Greenbone (NVTs) |
+| Interfície | Web (port 8834) | Web (GSA, port 9392) |
+| Instal·lació | Un paquet, ràpida | Més passos (el *feed* triga a sincronitzar) |
+
+**OpenVAS** és en realitat el motor d'escaneig dins de la suite **Greenbone**; la part web s'anomena **GSA** (Greenbone Security Assistant). El vocabulari propi: una **Target** és la màquina o rang a escanejar, una **Task** és l'escaneig configurat, i els *plugins* s'anomenen **NVT** (*Network Vulnerability Tests*). Tens una demo pas a pas a [Demo D8 · OpenVAS](demos/D8-openvas.md).
 
 ## Falsos positius
 
