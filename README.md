@@ -1,42 +1,52 @@
-# Hacking ètic · PR1 · RA2 — Guia de l'alumnat
+# 📘 Wiki de Hacking ètic · PR1 · RA2
 
 **C038 (MP22) Ciberseguretat i hacking ètic · CFGS ASIX, perfil Ciberseguretat · Curs 2026-2027**
 
-Aquesta guia explica què has de saber i què has de lliurar a la **RA2: Analitza la seguretat aplicant les tècniques d'una possible amenaça**.
-
-📄 **Guia completa en PDF:** [PR1_C038_RA2_Guia_alumnat_v1.pdf](RA2/PR1_C038_RA2_Guia_alumnat_v1.pdf)
+Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècniques d'una possible amenaça**. Aquí tens tot el que has de saber i lliurar, separat per temes. Cada pàgina té enllaços per passar a l'anterior, a la següent o tornar aquí.
 
 > **Regla d'or:** sense autorització escrita no hi ha hacking ètic. Totes les proves es fan només sobre les màquines del teu grup i per la xarxa Host-Only. No s'escaneja mai la interfície Bridge de US1, la xarxa de l'aula ni les màquines d'altres grups.
 
-## Màquines
+## 🧭 Comença aquí
 
-| Màquina | Paper |
+- [Context, infraestructura i glossari](wiki/00-context.md): les màquines del PR1 i els conceptes bàsics.
+
+## ⚖️ Marc ètic i legal
+
+| Apartat | Tema |
 |---|---|
-| UD1 (Ubuntu 26.04) | Màquina auditora |
-| US1–US4 (Ubuntu Server 22.04, Vagrant) | Objectius |
-| WS1 (Windows Server 2025) i WC1 (Windows 11) | Objectius |
-| Kali Linux | *Opcional:* auditor alternatiu a UD1 |
-| Metasploitable 2 | *Opcional:* objectiu de pràctiques; només a la Host-Only, mai amb NAT ni Bridge |
+| [2.1](wiki/01-hacking-etic.md) | Introducció al hacking ètic: perfils, tipus de prova, fases, Kill Chain i ATT&CK |
+| [2.2 · 2.2.1](wiki/02-codi-penal.md) | Normativa vigent · Codi Penal |
+| [2.2.2](wiki/03-proteccio-dades.md) | Protecció de dades (RGPD i LOPDGDD) |
+| [2.2.3](wiki/04-lssi-ce.md) | LSSI-CE |
+| [2.3](wiki/05-riscos-i-limits-dades.md) | Riscos i límits de la utilització de dades (RoE) |
 
-## Què has de saber i què has de lliurar
+## 🛠️ Auditoria tècnica
 
-| Apartat | Què has de saber | Què has de lliurar |
-|---|---|---|
-| **2.1** Introducció al hacking ètic | Definició; perfils white, black i grey hat; tipus de prova; fases de l'auditoria; Cyber Kill Chain i MITRE ATT&CK | Explicació amb un exemple del PR1 |
-| **2.2.1** Codi Penal | Arts. 197, 197 bis, 197 ter, 264, 264 bis i 264 ter: accés il·legal, interceptació, danys i eines | Taula que relacioni accions possibles al PR1 amb l'article aplicable |
-| **2.2.2** Protecció de dades | Principis del RGPD, LOPDGDD, encarregat del tractament, bretxes en 72 h, dades sensibles | Com tractaràs les dades de l'auditoria (on, qui, fins quan) |
-| **2.2.3** LSSI-CE | Àmbit, avís legal, galetes, comunicacions comercials, responsabilitat i sancions | Revisió d'una web del PR1 |
-| **2.3** Riscos i límits de les dades | Contracte, autorització i RoE; risc del tractament; situacions límit | RoE del grup signat i anàlisi de riscos |
-| **2.4** Protocols i auditories | Protocols insegurs i les seves alternatives; com es comproven; ISO 27001, ENS, CIS, NIST SP 800-115 | Taula de protocols del PR1 |
-| **2.5** Recollida d'informació | OSINT (passiu) i escaneig (actiu); tipus d'escaneig de Nmap; enumeració; discreció | Mapa de la xarxa i taula de serveis |
-| **2.6** Anàlisi de vulnerabilitats | CVE, CWE, NVD, CVSS 4.0, KEV i EPSS; Nessus i OpenVAS; falsos positius | Taula de vulnerabilitats prioritzada |
-| **2.7** Explotació | Exploit, payload, escalada de privilegis, PoC controlada; parelles atac → mitigació | Fitxa de la PoC i mitigació |
-| **2.8** Informe i proposta de millora | Resum executiu i informe tècnic; fitxes de troballes; pla de remediació | Informe en PDF |
-
-## Activitats opcionals
-
-| Codi | Activitat |
+| Apartat | Tema |
 |---|---|
-| E1 | Retest: aplicar 2–3 mitigacions del 2.7 i tornar a escanejar per demostrar que la troballa ha desaparegut |
-| E2 | Associar les troballes a tàctiques i tècniques de MITRE ATT&CK i a la Cyber Kill Chain |
-| E3 | Auditoria de bastionat amb Lynis a US1 i pla de securització prioritzat |
+| [2.4](wiki/06-protocols-i-auditories.md) | Comprovació de protocols de seguretat. Auditories |
+| [2.5](wiki/07-recollida-informacio.md) | Recollida d'informació tècnica (OSINT i Nmap) |
+| [2.6](wiki/08-analisi-vulnerabilitats.md) | Anàlisi de vulnerabilitats (CVE, CVSS, Nessus, OpenVAS) |
+| [2.7](wiki/09-explotacio.md) | Explotació de vulnerabilitats i parelles atac → mitigació |
+| [2.8](wiki/10-informe.md) | Informe i proposta de millora |
+
+## ➕ Més
+
+- [Activitats opcionals](wiki/11-activitats-opcionals.md): retest, MITRE ATT&CK i auditoria de bastionat amb Lynis.
+- [Bibliografia](wiki/12-bibliografia.md)
+- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v1.pdf), per imprimir o llegir sense connexió.
+
+## 📋 Resum: què has de lliurar
+
+| Apartat | Lliurament |
+|---|---|
+| 2.1 | Explicació amb un exemple del PR1 |
+| 2.2.1 | Taula d'accions possibles al PR1 amb l'article del Codi Penal aplicable |
+| 2.2.2 | Com tractaràs les dades de l'auditoria (on, qui, fins quan) |
+| 2.2.3 | Revisió d'una web del PR1 segons la LSSI-CE |
+| 2.3 | RoE del grup signat i anàlisi de riscos |
+| 2.4 | Taula de protocols del PR1 |
+| 2.5 | Mapa de la xarxa i taula de serveis |
+| 2.6 | Taula de vulnerabilitats prioritzada |
+| 2.7 | Fitxa de la PoC i mitigació |
+| 2.8 | Informe en PDF |
