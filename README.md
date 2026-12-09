@@ -34,4 +34,4 @@ Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècnique
 
 - [Activitats opcionals](wiki/11-activitats-opcionals.md): retest, MITRE ATT&CK i auditoria de bastionat amb Lynis.
 - [Bibliografia](wiki/12-bibliografia.md)
-- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v1.pdf), per imprimir o llegir sense connexió.
+- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v2.pdf), per imprimir o llegir sense connexió.
