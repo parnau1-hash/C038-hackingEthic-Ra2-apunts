@@ -71,7 +71,7 @@ Tots dos fan el mateix cicle (descobrir serveis → comparar amb una base de vul
 | Interfície | Web (port 8834) | Web (GSA, port 9392) |
 | Instal·lació | Un paquet, ràpida | Més passos (el *feed* triga a sincronitzar) |
 
-**OpenVAS** és en realitat el motor d'escaneig dins de la suite **Greenbone**; la part web s'anomena **GSA** (Greenbone Security Assistant). El vocabulari propi: una **Target** és la màquina o rang a escanejar, una **Task** és l'escaneig configurat, i els *plugins* s'anomenen **NVT** (*Network Vulnerability Tests*). Tens una demo pas a pas a [Demo D8 · OpenVAS](demos/D8-openvas.md).
+**OpenVAS** és en realitat el motor d'escaneig dins de la suite **Greenbone**; la part web s'anomena **GSA** (Greenbone Security Assistant). El vocabulari propi: una **Target** és la màquina o rang a escanejar, una **Task** és l'escaneig configurat, i els *plugins* s'anomenen **NVT** (*Network Vulnerability Tests*).
 
 ## Falsos positius
 

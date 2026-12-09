@@ -31,14 +31,8 @@ Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècnique
 | [2.7](wiki/09-explotacio.md) | Exploit, payload i escalada de privilegis, Metasploit, la PoC i els atacs habituals amb la seva mitigació |
 | [2.8](wiki/10-informe.md) | Com s'escriu l'informe: resum executiu, fitxes de troballes i pla de remediació |
 
-## 🎬 Demostracions per a classe
-
-Guies pas a pas pensades perquè el professor les faci en directe i l'alumnat les segueixi. Lligades als apartats 2.4–2.8 i fetes només sobre les màquines del PR1 o Metasploitable a la Host-Only.
-
-- [Índex de demostracions](wiki/demos/README.md): de moment, Nessus (2.6) i explotació amb Metasploit (2.7) ja estan desenvolupades; la resta arribaran per blocs.
-
 ## ➕ Més
 
 - [Activitats opcionals](wiki/11-activitats-opcionals.md): retest, MITRE ATT&CK i auditoria de bastionat amb Lynis.
 - [Bibliografia](wiki/12-bibliografia.md)
-- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v7.pdf), per imprimir o llegir sense connexió.
+- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v8.pdf), per imprimir o llegir sense connexió.
