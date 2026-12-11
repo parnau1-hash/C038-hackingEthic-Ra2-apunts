@@ -1,4 +1,6 @@
-[← Activitats opcionals](11-activitats-opcionals.md) · [🏠 Inici](../README.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← Activitats opcionals](11-activitats-opcionals.md) · [Índex de la RA2](README.md)
 
 ---
 
@@ -48,4 +50,4 @@ Fonts per ampliar cada concepte (consultades el 9/12/2026).
 
 ---
 
-[← Activitats opcionals](11-activitats-opcionals.md) · [🏠 Inici](../README.md)
+[← Activitats opcionals](11-activitats-opcionals.md) · [Índex de la RA2](README.md)

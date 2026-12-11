@@ -1,4 +1,6 @@
-[← 2.8 · Informe i proposta de millora](10-informe.md) · [🏠 Inici](../README.md) · [Bibliografia →](12-bibliografia.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← 2.8 · Informe i proposta de millora](10-informe.md) · [Índex de la RA2](README.md) · [Bibliografia →](12-bibliografia.md)
 
 ---
 
@@ -27,4 +29,4 @@ flowchart LR
 
 ---
 
-[← 2.8 · Informe i proposta de millora](10-informe.md) · [🏠 Inici](../README.md) · [Bibliografia →](12-bibliografia.md)
+[← 2.8 · Informe i proposta de millora](10-informe.md) · [Índex de la RA2](README.md) · [Bibliografia →](12-bibliografia.md)

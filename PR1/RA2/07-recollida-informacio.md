@@ -1,4 +1,6 @@
-[← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [🏠 Inici](../README.md) · [Eina: Nmap →](07a-eina-nmap.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [Índex de la RA2](README.md) · [Eina: Nmap →](07a-eina-nmap.md)
 
 ---
 
@@ -68,4 +70,4 @@ Hauries d'acabar amb el mapa de la xarxa (US1 com a porta d'enllaç i la resta d
 
 ---
 
-[← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [🏠 Inici](../README.md) · [Eina: Nmap →](07a-eina-nmap.md)
+[← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [Índex de la RA2](README.md) · [Eina: Nmap →](07a-eina-nmap.md)

@@ -1,4 +1,6 @@
-[🏠 Inici](../README.md) · [2.1 · Introducció al hacking ètic →](01-hacking-etic.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[Índex de la RA2](README.md) · [2.1 · Introducció al hacking ètic →](01-hacking-etic.md)
 
 ---
 
@@ -54,4 +56,4 @@ Les adreces són d'exemple: fes servir les del teu grup. Els servidors de Vagran
 
 ---
 
-[🏠 Inici](../README.md) · [2.1 · Introducció al hacking ètic →](01-hacking-etic.md)
+[Índex de la RA2](README.md) · [2.1 · Introducció al hacking ètic →](01-hacking-etic.md)

@@ -1,4 +1,6 @@
-[← 2.1 · Introducció al hacking ètic](01-hacking-etic.md) · [🏠 Inici](../README.md) · [2.2.2 · Protecció de dades (RGPD i LOPDGDD) →](03-proteccio-dades.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← 2.1 · Introducció al hacking ètic](01-hacking-etic.md) · [Índex de la RA2](README.md) · [2.2.2 · Protecció de dades (RGPD i LOPDGDD) →](03-proteccio-dades.md)
 
 ---
 
@@ -47,4 +49,4 @@ Fins i tot amb contracte, si surts de l'abast pactat tornes a estar exposat al C
 
 ---
 
-[← 2.1 · Introducció al hacking ètic](01-hacking-etic.md) · [🏠 Inici](../README.md) · [2.2.2 · Protecció de dades (RGPD i LOPDGDD) →](03-proteccio-dades.md)
+[← 2.1 · Introducció al hacking ètic](01-hacking-etic.md) · [Índex de la RA2](README.md) · [2.2.2 · Protecció de dades (RGPD i LOPDGDD) →](03-proteccio-dades.md)

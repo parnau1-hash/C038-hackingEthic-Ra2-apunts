@@ -1,4 +1,6 @@
-[← 2.3 · Riscos i límits de la utilització de dades](05-riscos-i-limits-dades.md) · [🏠 Inici](../README.md) · [2.5 · Recollida d'informació tècnica →](07-recollida-informacio.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← 2.3 · Riscos i límits de la utilització de dades](05-riscos-i-limits-dades.md) · [Índex de la RA2](README.md) · [2.5 · Recollida d'informació tècnica →](07-recollida-informacio.md)
 
 ---
 
@@ -47,4 +49,4 @@ Al teu projecte hi ha protocols insegurs que hi són a propòsit, com el TFTP i 
 
 ---
 
-[← 2.3 · Riscos i límits de la utilització de dades](05-riscos-i-limits-dades.md) · [🏠 Inici](../README.md) · [2.5 · Recollida d'informació tècnica →](07-recollida-informacio.md)
+[← 2.3 · Riscos i límits de la utilització de dades](05-riscos-i-limits-dades.md) · [Índex de la RA2](README.md) · [2.5 · Recollida d'informació tècnica →](07-recollida-informacio.md)

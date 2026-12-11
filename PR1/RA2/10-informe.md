@@ -1,4 +1,6 @@
-[← 2.7 · Explotació de vulnerabilitats](09-explotacio.md) · [🏠 Inici](../README.md) · [Activitats opcionals →](11-activitats-opcionals.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← 2.7 · Explotació de vulnerabilitats](09-explotacio.md) · [Índex de la RA2](README.md) · [Activitats opcionals →](11-activitats-opcionals.md)
 
 ---
 
@@ -50,4 +52,4 @@ Cada troballa es descriu sempre amb els mateixos camps. Un exemple:
 
 ---
 
-[← 2.7 · Explotació de vulnerabilitats](09-explotacio.md) · [🏠 Inici](../README.md) · [Activitats opcionals →](11-activitats-opcionals.md)
+[← 2.7 · Explotació de vulnerabilitats](09-explotacio.md) · [Índex de la RA2](README.md) · [Activitats opcionals →](11-activitats-opcionals.md)

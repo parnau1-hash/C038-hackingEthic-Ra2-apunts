@@ -1,4 +1,6 @@
-[← 2.6 · Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [🏠 Inici](../README.md) · [2.8 · Informe i proposta de millora →](10-informe.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← 2.6 · Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [Índex de la RA2](README.md) · [2.8 · Informe i proposta de millora →](10-informe.md)
 
 ---
 
@@ -65,4 +67,4 @@ Si vols practicar sense risc, pots afegir **Kali Linux** com a màquina atacant 
 
 ---
 
-[← 2.6 · Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [🏠 Inici](../README.md) · [2.8 · Informe i proposta de millora →](10-informe.md)
+[← 2.6 · Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [Índex de la RA2](README.md) · [2.8 · Informe i proposta de millora →](10-informe.md)

@@ -1,4 +1,6 @@
-[← 2.2 · Normativa vigent](02-codi-penal.md) · [🏠 Inici](../README.md) · [2.2.3 · LSSI-CE →](04-lssi-ce.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← 2.2 · Normativa vigent](02-codi-penal.md) · [Índex de la RA2](README.md) · [2.2.3 · LSSI-CE →](04-lssi-ce.md)
 
 ---
 
@@ -147,4 +149,4 @@ Els laboratoris s'han de dissenyar amb **dades inventades**: usuaris de prova a 
 
 ---
 
-[← 2.2 · Normativa vigent](02-codi-penal.md) · [🏠 Inici](../README.md) · [2.2.3 · LSSI-CE →](04-lssi-ce.md)
+[← 2.2 · Normativa vigent](02-codi-penal.md) · [Índex de la RA2](README.md) · [2.2.3 · LSSI-CE →](04-lssi-ce.md)

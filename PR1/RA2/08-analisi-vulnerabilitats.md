@@ -1,4 +1,6 @@
-[← Eina: Nmap](07a-eina-nmap.md) · [🏠 Inici](../README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← Eina: Nmap](07a-eina-nmap.md) · [Índex de la RA2](README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)
 
 ---
 
@@ -90,4 +92,4 @@ flowchart LR
 
 ---
 
-[← Eina: Nmap](07a-eina-nmap.md) · [🏠 Inici](../README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)
+[← Eina: Nmap](07a-eina-nmap.md) · [Índex de la RA2](README.md) · [2.7 · Explotació de vulnerabilitats →](09-explotacio.md)

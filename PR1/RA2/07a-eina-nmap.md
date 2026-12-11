@@ -1,4 +1,6 @@
-[← 2.5 · Recollida d'informació tècnica](07-recollida-informacio.md) · [🏠 Inici](../README.md) · [2.6 · Anàlisi de vulnerabilitats →](08-analisi-vulnerabilitats.md)
+[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+
+[← 2.5 · Recollida d'informació tècnica](07-recollida-informacio.md) · [Índex de la RA2](README.md) · [2.6 · Anàlisi de vulnerabilitats →](08-analisi-vulnerabilitats.md)
 
 ---
 
@@ -299,4 +301,4 @@ nmap -oN resultat.txt 192.168.62.131
 
 ---
 
-[← 2.5 · Recollida d'informació tècnica](07-recollida-informacio.md) · [🏠 Inici](../README.md) · [2.6 · Anàlisi de vulnerabilitats →](08-analisi-vulnerabilitats.md)
+[← 2.5 · Recollida d'informació tècnica](07-recollida-informacio.md) · [Índex de la RA2](README.md) · [2.6 · Anàlisi de vulnerabilitats →](08-analisi-vulnerabilitats.md)
