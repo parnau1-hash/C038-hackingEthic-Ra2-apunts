@@ -47,8 +47,4 @@ Al teu projecte hi ha protocols insegurs que hi són a propòsit, com el TFTP i 
 
 ---
 
-> **Què has de lliurar:** una taula dels protocols del PR1 (servei, port, segur o insegur, comprovació feta i proposta) i la justificació de l'estàndard en què et bases.
-
----
-
 [← 2.3 · Riscos i límits de la utilització de dades](05-riscos-i-limits-dades.md) · [🏠 Inici](../README.md) · [2.5 · Recollida d'informació tècnica →](07-recollida-informacio.md)

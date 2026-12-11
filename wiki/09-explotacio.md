@@ -65,8 +65,4 @@ Si vols practicar sense risc, pots afegir **Kali Linux** com a màquina atacant 
 
 ---
 
-> **Què has de lliurar:** la fitxa de la PoC (vulnerabilitat, eina i passos, evidència amb captures, impacte) i la mitigació aplicada o proposada.
-
----
-
 [← 2.6 · Anàlisi de vulnerabilitats](08-analisi-vulnerabilitats.md) · [🏠 Inici](../README.md) · [2.8 · Informe i proposta de millora →](10-informe.md)

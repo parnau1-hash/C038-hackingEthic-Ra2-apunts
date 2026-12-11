@@ -13,7 +13,7 @@ Una **vulnerabilitat** és una debilitat d'un programari, d'una configuració o 
 Cal distingir tres paraules que sovint es barregen:
 
 - **Vulnerabilitat:** la debilitat (per exemple, Apache mostra `server-status` a qualsevol).
-- **Amenaça:** qui o què la pot aprofitar (un alumne curiós, un programa maliciós).
+- **Amenaça:** qui o què la pot aprofitar (un usuari intern curiós, un programa maliciós).
 - **Risc:** la combinació de la probabilitat que passi i l'impacte que tindria.
 
 ## CVE, CWE i NVD
@@ -87,10 +87,6 @@ flowchart LR
     C -- Sí --> E[CVSS amb versió<br/>+ KEV / EPSS + context]
     E --> F[Taula prioritzada]
 ```
-
----
-
-> **Què has de lliurar:** una taula de vulnerabilitats amb, per a cada troballa, la màquina, el servei, el CVE (si en té), la nota CVSS indicant la versió, la prioritat, com l'has verificat i si és un fals positiu.
 
 ---
 

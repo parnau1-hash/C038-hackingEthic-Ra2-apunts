@@ -68,8 +68,4 @@ Hauries d'acabar amb el mapa de la xarxa (US1 com a porta d'enllaç i la resta d
 
 ---
 
-> **Què has de lliurar:** el mapa de la xarxa i una taula de serveis per màquina (port, servei i versió), indicant quines fonts passives i actives has fet servir.
-
----
-
 [← 2.4 · Comprovació de protocols de seguretat. Auditories](06-protocols-i-auditories.md) · [🏠 Inici](../README.md) · [Eina: Nmap →](07a-eina-nmap.md)

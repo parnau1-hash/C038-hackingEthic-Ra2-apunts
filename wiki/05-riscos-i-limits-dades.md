@@ -45,8 +45,4 @@ Un RoE d'exemple per al projecte seria aquest. **Abast:** de la 192.168.62.131 a
 
 ---
 
-> **Què has de lliurar:** el RoE del teu grup per al PR1, signat per tots els membres, i una anàlisi dels riscos de les dades que recollireu.
-
----
-
 [← 2.2.3 · LSSI-CE](04-lssi-ce.md) · [🏠 Inici](../README.md) · [2.4 · Comprovació de protocols de seguretat. Auditories →](06-protocols-i-auditories.md)

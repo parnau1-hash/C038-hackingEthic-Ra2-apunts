@@ -1,8 +1,8 @@
-# 📘 Wiki de Hacking ètic · PR1 · RA2
+# 📘 Hacking ètic · RA2 — Apunts
 
 **C038 (MP22) Ciberseguretat i hacking ètic · CFGS ASIX, perfil Ciberseguretat · Curs 2026-2027**
 
-Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècniques d'una possible amenaça**. És una mini wiki: cada pàgina explica breument els conceptes d'un apartat, amb algun esquema quan ajuda, i acaba amb el que has de lliurar. Des de cada pàgina pots passar a l'anterior, a la següent o tornar aquí.
+Apunts de consulta de la **RA2: Analitza la seguretat aplicant les tècniques d'una possible amenaça**. És una mini wiki: cada pàgina explica els conceptes d'un apartat, amb esquemes i exemples sobre la infraestructura del PR1. Des de cada pàgina pots passar a l'anterior, a la següent o tornar aquí.
 
 > **Regla d'or:** sense autorització escrita no hi ha hacking ètic. Totes les proves es fan només sobre les màquines del teu grup i per la xarxa Host-Only. No s'escaneja mai la interfície Bridge de US1, la xarxa de l'aula ni les màquines d'altres grups.
 
@@ -12,7 +12,7 @@ Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècnique
 
 ## ⚖️ Marc ètic i legal
 
-| Apartat | Què has de saber |
+| Apartat | Què hi trobaràs |
 |---|---|
 | [2.1](wiki/01-hacking-etic.md) | Què és el hacking ètic, els tipus de hacker i de prova, les fases d'una auditoria, la Cyber Kill Chain i MITRE ATT&CK |
 | [2.2 · 2.2.1](wiki/02-codi-penal.md) | Quins delictes informàtics recull el Codi Penal (197, 197 bis, 197 ter, 264...) i per què l'autorització ho canvia tot |
@@ -22,7 +22,7 @@ Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècnique
 
 ## 🛠️ Auditoria tècnica
 
-| Apartat | Què has de saber |
+| Apartat | Què hi trobaràs |
 |---|---|
 | [2.4](wiki/06-protocols-i-auditories.md) | Protocols segurs i insegurs, tipus d'auditoria i metodologies (NIST SP 800-115, PTES, ISO 27001, ENS) |
 | [2.5](wiki/07-recollida-informacio.md) | Recollida passiva (OSINT, DNS) i activa (Nmap): descobrir màquines, ports, serveis i versions |
@@ -35,4 +35,7 @@ Benvingut/da a la wiki de la **RA2: Analitza la seguretat aplicant les tècnique
 
 - [Activitats opcionals](wiki/11-activitats-opcionals.md): retest, MITRE ATT&CK i auditoria de bastionat amb Lynis.
 - [Bibliografia](wiki/12-bibliografia.md)
-- 📄 [Tota la guia en un PDF](RA2/PR1_C038_RA2_Guia_alumnat_v8.pdf), per imprimir o llegir sense connexió.
+- 📝 [Resum de la RA2](RA2/RESUM.md): els conceptes clau de cada apartat en una pàgina.
+- 📄 [Tots els apunts en un PDF](RA2/pdf/PR1_C038_RA2_Guia.pdf), per imprimir o llegir sense connexió.
+
+Fes les proves només en entorns propis o amb autorització explícita.

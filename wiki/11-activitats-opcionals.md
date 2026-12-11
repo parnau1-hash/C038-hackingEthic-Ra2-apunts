@@ -4,11 +4,11 @@
 
 # Activitats opcionals
 
-Si vols aprofundir, pots fer alguna d'aquestes activitats. No són obligatòries.
+Propostes per aprofundir més enllà dels apartats anteriors.
 
 ## E1. Retest
 
-Un **retest** és tornar a fer la prova després d'aplicar una correcció per comprovar que realment funciona. Tria dues o tres mitigacions de la taula del [2.7](09-explotacio.md), aplica-les i torna a escanejar amb la mateixa eina. Has de mostrar l'abans i el després, i que el servei continua funcionant.
+Un **retest** és tornar a fer la prova després d'aplicar una correcció per comprovar que realment funciona. Tria dues o tres mitigacions de la taula del [2.7](09-explotacio.md), aplica-les i torna a escanejar amb la mateixa eina. Compara l'abans i el després, i comprova que el servei continua funcionant.
 
 ## E2. MITRE ATT&CK
 
@@ -24,10 +24,6 @@ flowchart LR
     B --> C[Aplicar canvis]
     C --> D[Lynis: índex final]
 ```
-
----
-
-> **Què has de lliurar (si en fas alguna):** E1, l'abans i el després documentats; E2, la taula amb tàctiques i tècniques justificades; E3, el pla prioritzat i la millora de l'índex.
 
 ---
 

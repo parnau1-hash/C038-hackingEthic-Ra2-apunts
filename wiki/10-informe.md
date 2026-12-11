@@ -50,8 +50,4 @@ Cada troballa es descriu sempre amb els mateixos camps. Un exemple:
 
 ---
 
-> **Què has de lliurar:** l'informe en PDF amb el resum executiu, un mínim de cinc fitxes de troballes i el pla de remediació.
-
----
-
 [← 2.7 · Explotació de vulnerabilitats](09-explotacio.md) · [🏠 Inici](../README.md) · [Activitats opcionals →](11-activitats-opcionals.md)

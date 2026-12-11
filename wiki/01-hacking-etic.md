@@ -67,8 +67,4 @@ flowchart LR
 
 ---
 
-> **Què has de lliurar:** una explicació del hacking ètic, dels perfils i de les fases, amb un exemple d'una fase aplicada al PR1.
-
----
-
 [← Context, infraestructura i glossari](00-context.md) · [🏠 Inici](../README.md) · [2.2 · Normativa vigent →](02-codi-penal.md)

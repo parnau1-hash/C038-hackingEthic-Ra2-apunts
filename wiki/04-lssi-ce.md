@@ -34,8 +34,4 @@ Pots revisar les webs del projecte (l'Apache d'US1, la web del domini de tercer 
 
 ---
 
-> **Què has de lliurar:** la revisió d'una web del PR1 amb les obligacions de la LSSI-CE, indicant si les compleix, no les compleix o no s'hi apliquen, i per què.
-
----
-
 [← 2.2.2 · Protecció de dades (RGPD i LOPDGDD)](03-proteccio-dades.md) · [🏠 Inici](../README.md) · [2.3 · Riscos i límits de la utilització de dades →](05-riscos-i-limits-dades.md)

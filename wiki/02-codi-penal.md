@@ -47,8 +47,4 @@ Fins i tot amb contracte, si surts de l'abast pactat tornes a estar exposat al C
 
 ---
 
-> **Què has de lliurar:** una taula que relacioni almenys cinc accions possibles al PR1 amb l'article que s'hi aplicaria i amb la condició que la fa legal.
-
----
-
 [← 2.1 · Introducció al hacking ètic](01-hacking-etic.md) · [🏠 Inici](../README.md) · [2.2.2 · Protecció de dades (RGPD i LOPDGDD) →](03-proteccio-dades.md)

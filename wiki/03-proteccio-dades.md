@@ -147,8 +147,4 @@ Els laboratoris s'han de dissenyar amb **dades inventades**: usuaris de prova a 
 
 ---
 
-> **Què has de lliurar:** una explicació dels principis aplicada a un cas del PR1 i com tractaràs les dades de l'auditoria: on es desen, qui hi té accés i quan s'esborren.
-
----
-
 [← 2.2 · Normativa vigent](02-codi-penal.md) · [🏠 Inici](../README.md) · [2.2.3 · LSSI-CE →](04-lssi-ce.md)
