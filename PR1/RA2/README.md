@@ -1,4 +1,4 @@
-C038 > [Projecte 1](../README.md) > RA2
+[C038 · Ciberseguretat i hacking ètic](../../README.md) > [Projecte 1 (PR1)](../../README.md#projecte-1-pr1) > [RA2 · Anàlisi de la seguretat](README.md)
 
 # RA2 · Analitza la seguretat aplicant les tècniques d'una possible amenaça
 

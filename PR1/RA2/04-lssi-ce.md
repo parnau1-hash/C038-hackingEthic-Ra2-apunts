@@ -1,4 +1,4 @@
-[C038](../../README.md) > [Projecte 1](../README.md) > [RA2](README.md)
+[C038 · Ciberseguretat i hacking ètic](../../README.md) > [Projecte 1 (PR1)](../../README.md#projecte-1-pr1) > [RA2 · Anàlisi de la seguretat](README.md)
 
 [← 2.2.2 · Protecció de dades (RGPD i LOPDGDD)](03-proteccio-dades.md) · [Índex de la RA2](README.md) · [2.3 · Riscos i límits de la utilització de dades →](05-riscos-i-limits-dades.md)
 
